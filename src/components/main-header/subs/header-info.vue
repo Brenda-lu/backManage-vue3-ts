@@ -22,7 +22,7 @@
             :size="30"
             src="https://upload.jianshu.io/users/upload_avatars/1102036/c3628b478f06.jpeg"
           />
-          <span class="name">coderwhy</span>
+          <span class="name">{{ userInfo.name }}</span>
         </span>
         <template #dropdown>
           <el-dropdown-menu>
@@ -46,13 +46,20 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { localCache } from '@/utils/cache'
 import { LOGIN_TOKEN } from '@/global/constants'
+import useLoginStore from '@/store/login/login'
 import { useRouter } from 'vue-router'
 const router = useRouter()
+const loginStore = useLoginStore()
+
+const userInfo = ref(loginStore.userInfo)
 
 function handleExitClick() {
   localCache.removeCache(LOGIN_TOKEN)
+  localCache.removeCache('userInfo')
+  localCache.removeCache('userMenus')
   router.push('/login')
 }
 </script>

@@ -9,7 +9,7 @@
     <!-- 2.menu -->
     <div class="menu">
       <el-menu
-        default-active="3"
+        :default-active="defaultActive"
         :collapse="isFold"
         text-color="#b7bdc3"
         active-text-color="#fff"
@@ -38,12 +38,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import useLoginStore from '@/store/login/login'
+import { mapPathToMenu } from '@/utils/map-menu'
 
+const route = useRoute()
 const router = useRouter()
 const loginStore = useLoginStore()
+const userMenus = ref(loginStore.userMenus)
 
 defineProps({
   isFold: {
@@ -52,7 +55,10 @@ defineProps({
   }
 })
 
-const userMenus = ref(loginStore.userMenus)
+const defaultActive = computed(() => {
+  const pathMenu = mapPathToMenu(route.path, loginStore.userMenus)
+  return pathMenu ? pathMenu.id + '' : ''
+})
 
 function handleItemClick(item: any) {
   router.push(item.url)

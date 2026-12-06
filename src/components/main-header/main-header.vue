@@ -6,7 +6,7 @@
       </el-icon>
     </div>
     <div class="content">
-      <div class="breadcrumb">面包屑</div>
+      <header-crumb />
       <header-info />
     </div>
   </div>
@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import HeaderInfo from '@/components/main-header/subs/header-info.vue'
+import HeaderCrumb from '@/components/main-header/subs/header-crumb.vue'
 import { ref } from 'vue'
 
 const emit = defineEmits(['foldChange'])
