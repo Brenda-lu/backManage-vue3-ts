@@ -1,42 +1,64 @@
-# backManage
+## 项目开发步骤
 
-This template should help get you started developing with Vue 3 in Vite.
+### 配置项目的icon、标题等
 
-## Recommended IDE Setup
+### 使用 editorconfig 配置
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+1. 配置 `.editorconfig` 文件
+2. vscode 安装 EditorConfig for VS Code 插件
 
-## Recommended Browser Setup
+### 使用 prettier 格式化代码
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+1. 安装 prettier 插件 `npm install prettier -D`
+2. 配置 `.prettierrc` 文件
 
-## Type Support for `.vue` Imports in TS
+- useTabs：使用tab缩进还是空格缩进，选择false；
+- tabWidth：tab是空格的情况下，是几个空格，选择2个；
+- printWidth：当行字符的长度，推荐80，也有人喜欢100或者120；
+- singleQuote：使用单引号还是双引号，选择true，使用单引号；
+- trailingComma：在多行输入的尾逗号是否添加，设置为 none，比如对象类型的最后一个属性后面是否加一个，；
+- semi：语句末尾是否要加分号，默认值true，选择false表示不加；
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+3. 配置 `.prettierignore` 忽略文件
 
-## Customize configuration
+```
+/dist/*
+.local
+.output.js
+/node_modules/**
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+**/*.svg
+**/*.sh
 
-## Project Setup
-
-```sh
-npm install
+/public/*
 ```
 
-### Compile and Hot-Reload for Development
+4. vscode 安装 prettier 插件
 
-```sh
-npm run dev
+5. 在 package.json 中添加 prettier 相关的脚本
+
+```
+"scripts": {
+  "prettier": "prettier --write ."
+}
 ```
 
-### Type-Check, Compile and Minify for Production
+### 使用eslint检测代码规范（脚手架时需要选择eslint配置）
 
-```sh
-npm run build
-```
+1. vscode 安装 eslint 插件
+2. 解决 eslint和 prettier 插件的冲突
+   · 安装 eslint-plugin-prettier 插件 `npm install eslint-plugin-prettier eslint-config-prettier -D`
+   · 添加prettier 规则到 eslint 规则中
+
+### 重置css样式
+
+1. 安装 normalize.css 插件 `npm install normalize.css -D`
+2. 在 `src/main.ts` 中 引入 normalize.css 样式 `@import 'normalize.css';`
+3. 在 `src/assets/css` 中 自定义 reset.css 样式 + common.less 样式
+4. 在 `src/main.ts` 中 引入
+
+### 配置路由
+
+### 插件管理
+
+`vite-plugin-style-import`: 按需引入样式（element plus）
