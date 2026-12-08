@@ -69,3 +69,20 @@ export function mapPathToBreadcrumbs(path: string, userMenus: any[]) {
 
   return breadcrumbs
 }
+
+export function mapMenuListToIds(menuList: any[]) {
+  const menuIds: number[] = []
+
+  function innerFn(menus: any) {
+    for (const item of menus) {
+      if (item.children && item.children.length > 0) {
+        innerFn(item.children)
+      } else {
+        menuIds.push(item.id)
+      }
+    }
+  }
+  innerFn(menuList)
+
+  return menuIds
+}

@@ -43,6 +43,7 @@ declare module 'vue' {
     ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
     ElTabPane: typeof import('element-plus/es')['ElTabPane']
     ElTabs: typeof import('element-plus/es')['ElTabs']
+    ElTree: typeof import('element-plus/es')['ElTree']
     HeaderCrumb: typeof import('./src/components/main-header/subs/header-crumb.vue')['default']
     HeaderInfo: typeof import('./src/components/main-header/subs/header-info.vue')['default']
     MainHeader: typeof import('./src/components/main-header/main-header.vue')['default']

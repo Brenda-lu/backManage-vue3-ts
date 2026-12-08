@@ -67,6 +67,7 @@ interface modalPropsInter {
     }
     formItems: any[]
   }
+  otherInfo?: any
 }
 const props = defineProps<modalPropsInter>()
 defineExpose({ setModalVisible })
@@ -104,10 +105,16 @@ function setModalVisible(isNew: boolean = true, itemData?: any) {
 function handleConfirmClick() {
   dialogVisible.value = false
   const systemStore = useSystemStore()
+
+  let dealData = formData
+  if (props.otherInfo) {
+    dealData = { ...dealData, ...props.otherInfo }
+  }
+
   if (!isNewRef.value && editData.value) {
-    systemStore.patchEditAction(props.modalConfig.pageName, editData.value.id, formData)
+    systemStore.patchEditAction(props.modalConfig.pageName, editData.value.id, dealData)
   } else {
-    systemStore.postCreateAction(props.modalConfig.pageName, formData)
+    systemStore.postCreateAction(props.modalConfig.pageName, dealData)
   }
 }
 </script>
