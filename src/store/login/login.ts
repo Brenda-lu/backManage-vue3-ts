@@ -36,7 +36,7 @@ const useLoginStore = defineStore('login', {
 
       // 4. 请求用户菜单
       const mainStore = useMainStore()
-      await mainStore.fetchEntireDataAction()
+      mainStore.fetchEntireDataAction()
 
       // 5. 动态添加路由
       const apiMatchRoutes = mapMenusToRoutes(this.userMenus)
@@ -60,7 +60,7 @@ const useLoginStore = defineStore('login', {
 
         // 2. 请求用户菜单
         const mainStore = useMainStore()
-        await mainStore.fetchEntireDataAction()
+        mainStore.fetchEntireDataAction() // 不可同步请求，否则会导致路由添加失败
 
         // 3. 动态添加路由
         const apiMatchRoutes = mapMenusToRoutes(userMenus)

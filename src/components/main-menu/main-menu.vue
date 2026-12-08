@@ -43,11 +43,6 @@ import { useRouter, useRoute } from 'vue-router'
 import useLoginStore from '@/store/login/login'
 import { mapPathToMenu } from '@/utils/map-menu'
 
-const route = useRoute()
-const router = useRouter()
-const loginStore = useLoginStore()
-const userMenus = ref(loginStore.userMenus)
-
 defineProps({
   isFold: {
     type: Boolean,
@@ -55,11 +50,17 @@ defineProps({
   }
 })
 
+// 根据路由地址定位当前选中的菜单项
+const route = useRoute()
+const loginStore = useLoginStore()
+const userMenus = ref(loginStore.userMenus)
 const defaultActive = computed(() => {
   const pathMenu = mapPathToMenu(route.path, loginStore.userMenus)
   return pathMenu ? pathMenu.id + '' : ''
 })
 
+// 菜单点击事件 路由跳转
+const router = useRouter()
 function handleItemClick(item: any) {
   router.push(item.url)
 }

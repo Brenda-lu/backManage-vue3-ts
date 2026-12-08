@@ -21,6 +21,7 @@
                   range-separator="-"
                   start-placeholder="开始时间"
                   end-placeholder="结束时间"
+                  value-format="YYYY-MM-DD"
                 />
               </template>
               <template v-if="item.type === 'select'">
@@ -52,16 +53,16 @@
 import { ref, reactive } from 'vue'
 import type { ElForm } from 'element-plus'
 
-interface propsInter {
+interface searchPropsInter {
   searchConfig: {
     labelWidth?: string
     formItems: any[]
   }
 }
-
+const props = defineProps<searchPropsInter>()
 const emit = defineEmits(['resetClick', 'queryClick'])
-const props = defineProps<propsInter>()
 
+// 初始化表单数据
 let initialForm: any = {}
 for (const k of props.searchConfig.formItems) {
   initialForm[k.prop] = k.initialValue ?? ''
@@ -75,7 +76,7 @@ function handleResetClick() {
   emit('resetClick')
 }
 
-// 查询
+// 查询数据
 function handleQueryClick() {
   emit('queryClick', searchForm)
 }

@@ -1,6 +1,11 @@
 import { defineStore } from 'pinia'
 import { api_getEntireRoles, api_getEntireDepartments } from '@/service/main/main'
 
+interface IMainInter {
+  entireRoles: any[]
+  entireDepartments: any[]
+}
+
 const useMainStore = defineStore('main', {
   state: () => ({
     entireRoles: [],
@@ -10,10 +15,8 @@ const useMainStore = defineStore('main', {
     async fetchEntireDataAction() {
       let roles = await api_getEntireRoles()
       let department = await api_getEntireDepartments()
-      console.log('roles', roles)
-      console.log('department', department)
-      this.entireRoles = roles.data
-      this.entireDepartments = department.data
+      this.entireRoles = roles.data.list
+      this.entireDepartments = department.data.list
     }
   }
 })

@@ -14,9 +14,9 @@ const useSystemStore = defineStore('system', {
   actions: {
     async postListAction(pageName: string, queryData: any) {
       const result = await postPageListData(pageName, queryData)
-      const { list, total } = result.data
+      const { list, totalCount } = result.data
       this.pageList = list
-      this.total = total
+      this.total = totalCount
     },
 
     async postCreateAction(pageName: string, queryData: any) {

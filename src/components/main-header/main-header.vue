@@ -13,12 +13,13 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import HeaderInfo from '@/components/main-header/subs/header-info.vue'
 import HeaderCrumb from '@/components/main-header/subs/header-crumb.vue'
-import { ref } from 'vue'
 
 const emit = defineEmits(['foldChange'])
 
+// 显示隐藏菜单
 const isFold = ref(false)
 function handleMenuIconClick() {
   isFold.value = !isFold.value

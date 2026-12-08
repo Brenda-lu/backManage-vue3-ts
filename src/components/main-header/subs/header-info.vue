@@ -51,11 +51,13 @@ import { localCache } from '@/utils/cache'
 import { LOGIN_TOKEN } from '@/global/constants'
 import useLoginStore from '@/store/login/login'
 import { useRouter } from 'vue-router'
-const router = useRouter()
-const loginStore = useLoginStore()
 
+// 获取登录状态、当前用户信息和菜单列表
+const loginStore = useLoginStore()
 const userInfo = ref(loginStore.userInfo)
 
+// 退出登录
+const router = useRouter()
 function handleExitClick() {
   localCache.removeCache(LOGIN_TOKEN)
   localCache.removeCache('userInfo')

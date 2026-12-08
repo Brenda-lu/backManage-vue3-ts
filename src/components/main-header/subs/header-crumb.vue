@@ -16,9 +16,9 @@ import { useRoute } from 'vue-router'
 import useLoginStore from '@/store/login/login'
 import { mapPathToBreadcrumbs } from '@/utils/map-menu'
 
+// 根据路由地址定位当前面包屑路径
 const route = useRoute()
 const loginStore = useLoginStore()
-
 const breadcrumbs = computed(() => mapPathToBreadcrumbs(route.path, loginStore.userMenus))
 </script>
 
