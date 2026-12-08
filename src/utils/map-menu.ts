@@ -31,7 +31,6 @@ export function mapMenusToRoutes(userMenus: any[]) {
         apiMatchRoutes.push(matchRoute)
       }
       if (!firstMenu && matchRoute) {
-        console.log(subItem)
         firstMenu = subItem
       }
     }
