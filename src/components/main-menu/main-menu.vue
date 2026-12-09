@@ -53,9 +53,9 @@ defineProps({
 // 根据路由地址定位当前选中的菜单项
 const route = useRoute()
 const loginStore = useLoginStore()
-const userMenus = ref(loginStore.userMenus)
+const userMenus = loginStore.userMenus
 const defaultActive = computed(() => {
-  const pathMenu = mapPathToMenu(route.path, loginStore.userMenus)
+  const pathMenu = mapPathToMenu(route.path, userMenus)
   return pathMenu ? pathMenu.id + '' : ''
 })
 

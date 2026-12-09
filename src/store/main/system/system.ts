@@ -6,8 +6,13 @@ import {
   delPageById
 } from '@/service/main/system/system'
 
+interface ISystemState {
+  pageList: any[]
+  total: number
+}
+
 const useSystemStore = defineStore('system', {
-  state: () => ({
+  state: (): ISystemState => ({
     pageList: [],
     total: 0
   }),

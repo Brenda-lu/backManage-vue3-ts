@@ -90,10 +90,6 @@ const props = defineProps<contentPropsInter>()
 const emit = defineEmits(['createClick', 'editClick'])
 defineExpose({ fetchListData })
 
-// 获取数据列表数据
-const systemStore = useSystemStore()
-const { pageList, total } = storeToRefs(systemStore)
-
 // 操作权限
 const isCreate = ref(usePermission(`${props.contentConfig.pageName}:create`))
 const isEdit = ref(usePermission(`${props.contentConfig.pageName}:update`))
@@ -103,6 +99,18 @@ const isQuery = ref(usePermission(`${props.contentConfig.pageName}:query`))
 // 操作分页数据
 const currentPage = ref(1)
 const pageSize = ref(10)
+
+// 获取数据列表数据
+const systemStore = useSystemStore()
+const { pageList, total } = storeToRefs(systemStore)
+systemStore.$onAction(({ name, after }) => {
+  after(() => {
+    if (name === 'postCreateAction' || name === 'patchEditAction' || name === 'deleteDelAction') {
+      currentPage.value = 1
+    }
+  })
+})
+
 fetchListData()
 watch([currentPage, pageSize], ([newPage, newSize]) => {
   currentPage.value = newPage
@@ -126,7 +134,6 @@ function handleEditBtnClick(row: any) {
 // 删除数据
 function handleDeleteBtnClick(id: number) {
   systemStore.deleteDelAction(props.contentConfig.pageName, id)
-  fetchListData()
 }
 </script>
 

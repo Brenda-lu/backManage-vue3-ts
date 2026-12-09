@@ -14,8 +14,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import HeaderInfo from '@/components/main-header/subs/header-info.vue'
-import HeaderCrumb from '@/components/main-header/subs/header-crumb.vue'
+import HeaderInfo from './subs/header-info.vue'
+import HeaderCrumb from './subs/header-crumb.vue'
 
 const emit = defineEmits(['foldChange'])
 

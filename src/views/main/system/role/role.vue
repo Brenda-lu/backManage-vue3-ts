@@ -48,7 +48,7 @@ import useModal from '@/hooks/useModal'
 // 处理content组件数据
 const { contentRef, handleQueryClick, handleResetClick } = useContent()
 // 处理modal组件数据
-const { modalRef, handleCreateClick, handleEditClick } = useModal(editCallBack)
+const { modalRef, handleCreateClick, handleEditClick } = useModal(createCallBack, editCallBack)
 // 引入菜单数据
 const { entireMenus } = useMainStore()
 
@@ -58,6 +58,11 @@ function treeCheckHandler(data1: any, data2: any) {
 }
 
 const treeRef = ref<InstanceType<typeof ElTree>>()
+function createCallBack() {
+  nextTick(() => {
+    treeRef.value?.setCheckedKeys([])
+  })
+}
 function editCallBack(row: any) {
   nextTick(() => {
     const menuIds = mapMenuListToIds(row.menuList)

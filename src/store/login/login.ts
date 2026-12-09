@@ -11,12 +11,19 @@ import { localCache } from '@/utils/cache'
 import { mapMenusToRoutes, mapMenusToPermissions } from '@/utils/map-menu'
 import useMainStore from '@/store/main/main'
 
+interface ILoginState {
+  token: string
+  userInfo: any
+  userMenus: any
+  permissionIds: string[]
+}
+
 const useLoginStore = defineStore('login', {
-  state: () => ({
+  state: (): ILoginState => ({
     token: localCache.getCache(LOGIN_TOKEN) ?? '',
     userInfo: localCache.getCache('userInfo') ?? {},
     userMenus: localCache.getCache('userMenus') ?? [],
-    permissionIds: localCache.getCache('permissionIds') ?? []
+    permissionIds: []
   }),
   actions: {
     async loginAccountAction(account: IAccount) {
@@ -41,7 +48,7 @@ const useLoginStore = defineStore('login', {
 
       // // 5. 获取用户权限
       const permissionIds = mapMenusToPermissions(this.userMenus)
-      localCache.setCache('permissionIds', permissionIds)
+      this.permissionIds = permissionIds
 
       // 6. 动态添加路由
       const apiMatchRoutes = mapMenusToRoutes(this.userMenus)
@@ -68,8 +75,8 @@ const useLoginStore = defineStore('login', {
         mainStore.fetchEntireDataAction() // 不可同步请求，否则会导致路由添加失败
 
         // 3. 获取用户权限
-        const permissionIds = mapMenusToPermissions(this.userMenus)
-        localCache.setCache('permissionIds', permissionIds)
+        const permissionIds = mapMenusToPermissions(userMenus)
+        this.permissionIds = permissionIds
 
         // 4. 动态添加路由
         const apiMatchRoutes = mapMenusToRoutes(userMenus)

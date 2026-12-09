@@ -22,7 +22,7 @@
             :size="30"
             src="https://upload.jianshu.io/users/upload_avatars/1102036/c3628b478f06.jpeg"
           />
-          <span class="name">{{ userInfo.name }}</span>
+          <span class="name">{{ loginStore.userInfo.name }}</span>
         </span>
         <template #dropdown>
           <el-dropdown-menu>
@@ -47,14 +47,13 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { localCache } from '@/utils/cache'
 import { LOGIN_TOKEN } from '@/global/constants'
 import useLoginStore from '@/store/login/login'
-import { useRouter } from 'vue-router'
 
 // 获取登录状态、当前用户信息和菜单列表
 const loginStore = useLoginStore()
-const userInfo = ref(loginStore.userInfo)
 
 // 退出登录
 const router = useRouter()
