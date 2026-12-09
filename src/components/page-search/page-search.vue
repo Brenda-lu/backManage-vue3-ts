@@ -1,5 +1,5 @@
 <template>
-  <div class="search">
+  <div class="search" v-if="isQuery">
     <!-- 1.输入搜索关键字的表单 -->
     <el-form
       :model="searchForm"
@@ -52,15 +52,18 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import type { ElForm } from 'element-plus'
+import usePermission from '@/hooks/usePermission'
 
 interface searchPropsInter {
   searchConfig: {
+    pageName: string
     labelWidth?: string
     formItems: any[]
   }
 }
 const props = defineProps<searchPropsInter>()
 const emit = defineEmits(['resetClick', 'queryClick'])
+const isQuery = ref(usePermission(`${props.searchConfig.pageName}:query`))
 
 // 初始化表单数据
 let initialForm: any = {}

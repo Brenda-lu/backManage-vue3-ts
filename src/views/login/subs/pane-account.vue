@@ -39,8 +39,8 @@ const accountRules: FormRules = {
   name: [
     { required: true, message: '必须输入帐号信息~', trigger: 'blur' },
     {
-      pattern: /^[a-z0-9]{6,20}$/,
-      message: '必须是6~20数字或字母组成~',
+      pattern: /^[a-z0-9]{5,20}$/,
+      message: '必须是5~20数字或字母组成~',
       trigger: 'blur'
     }
   ],

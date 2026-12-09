@@ -1,8 +1,8 @@
 <template>
-  <div class="content">
+  <div class="content" v-if="isQuery">
     <div class="header" v-if="contentConfig?.header">
       <h3 class="title">{{ contentConfig?.header?.title ?? '数据列表' }}</h3>
-      <el-button type="primary" @click="handleNewUserClick">
+      <el-button type="primary" @click="handleNewUserClick" v-if="isCreate">
         {{ contentConfig?.header?.btnTitle ?? '新建数据' }}
       </el-button>
     </div>
@@ -25,6 +25,7 @@
                   type="primary"
                   text
                   @click="handleEditBtnClick(scope.row)"
+                  v-if="isEdit"
                 >
                   编辑
                 </el-button>
@@ -34,6 +35,7 @@
                   type="danger"
                   text
                   @click="handleDeleteBtnClick(scope.row.id)"
+                  v-if="isDelete"
                 >
                   删除
                 </el-button>
@@ -70,6 +72,7 @@ import { storeToRefs } from 'pinia'
 import { ref, watch, defineEmits } from 'vue'
 import { formatUTC } from '@/utils/format'
 import useSystemStore from '@/store/main/system/system'
+import usePermission from '@/hooks/usePermission'
 
 interface contentPropsInter {
   contentConfig: {
@@ -90,6 +93,12 @@ defineExpose({ fetchListData })
 // 获取数据列表数据
 const systemStore = useSystemStore()
 const { pageList, total } = storeToRefs(systemStore)
+
+// 操作权限
+const isCreate = ref(usePermission(`${props.contentConfig.pageName}:create`))
+const isEdit = ref(usePermission(`${props.contentConfig.pageName}:update`))
+const isDelete = ref(usePermission(`${props.contentConfig.pageName}:delete`))
+const isQuery = ref(usePermission(`${props.contentConfig.pageName}:query`))
 
 // 操作分页数据
 const currentPage = ref(1)

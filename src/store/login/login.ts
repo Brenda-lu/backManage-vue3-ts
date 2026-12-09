@@ -8,14 +8,15 @@ import {
 } from '@/service/login/login'
 import { LOGIN_TOKEN } from '@/global/constants'
 import { localCache } from '@/utils/cache'
-import { mapMenusToRoutes } from '@/utils/map-menu'
+import { mapMenusToRoutes, mapMenusToPermissions } from '@/utils/map-menu'
 import useMainStore from '@/store/main/main'
 
 const useLoginStore = defineStore('login', {
   state: () => ({
     token: localCache.getCache(LOGIN_TOKEN) ?? '',
     userInfo: localCache.getCache('userInfo') ?? {},
-    userMenus: localCache.getCache('userMenus') ?? []
+    userMenus: localCache.getCache('userMenus') ?? [],
+    permissionIds: localCache.getCache('permissionIds') ?? []
   }),
   actions: {
     async loginAccountAction(account: IAccount) {
@@ -38,11 +39,15 @@ const useLoginStore = defineStore('login', {
       const mainStore = useMainStore()
       mainStore.fetchEntireDataAction()
 
-      // 5. 动态添加路由
+      // // 5. 获取用户权限
+      const permissionIds = mapMenusToPermissions(this.userMenus)
+      localCache.setCache('permissionIds', permissionIds)
+
+      // 6. 动态添加路由
       const apiMatchRoutes = mapMenusToRoutes(this.userMenus)
       apiMatchRoutes.forEach((_) => router.addRoute('main', _))
 
-      // 6. 跳转到首页
+      // 7. 跳转到首页
       router.push('/main')
     },
 
@@ -62,7 +67,11 @@ const useLoginStore = defineStore('login', {
         const mainStore = useMainStore()
         mainStore.fetchEntireDataAction() // 不可同步请求，否则会导致路由添加失败
 
-        // 3. 动态添加路由
+        // 3. 获取用户权限
+        const permissionIds = mapMenusToPermissions(this.userMenus)
+        localCache.setCache('permissionIds', permissionIds)
+
+        // 4. 动态添加路由
         const apiMatchRoutes = mapMenusToRoutes(userMenus)
         apiMatchRoutes.forEach((_) => router.addRoute('main', _))
       }

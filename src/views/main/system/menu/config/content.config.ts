@@ -12,10 +12,10 @@ const contentConfig = {
     { type: 'timer', label: '更新时间', prop: 'updateAt' }
   ],
   childrenTree: {
-    rowKey: 'id'
-    // treeProps: {
-    //   children: 'children'
-    // }
+    rowKey: 'id',
+    treeProps: {
+      children: 'children'
+    }
   },
   noPagination: true
 }

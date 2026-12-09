@@ -86,3 +86,20 @@ export function mapMenuListToIds(menuList: any[]) {
 
   return menuIds
 }
+
+export function mapMenusToPermissions(menuList: any[]) {
+  let permissionIds: string[] = []
+
+  function innerFn(menus: any) {
+    for (const k of menus) {
+      if (k.type === 3) {
+        permissionIds.push(k.permission)
+      } else {
+        innerFn(k.children ?? [])
+      }
+    }
+  }
+  innerFn(menuList)
+
+  return permissionIds
+}
