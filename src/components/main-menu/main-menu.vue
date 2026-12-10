@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import useLoginStore from '@/store/login/login'
 import { mapPathToMenu } from '@/utils/map-menu'

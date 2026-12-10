@@ -19,7 +19,7 @@ export function mapMenusToRoutes(userMenus: any[]) {
   firstMenu = null
   const localRoutes = loadLocalRoutes()
 
-  let apiMatchRoutes: RouteRecordRaw[] = []
+  const apiMatchRoutes: RouteRecordRaw[] = []
   for (const item of userMenus) {
     for (const subItem of item.children) {
       const matchRoute = localRoutes.find((_) => _.path === subItem.url)
@@ -88,7 +88,7 @@ export function mapMenuListToIds(menuList: any[]) {
 }
 
 export function mapMenusToPermissions(menuList: any[]) {
-  let permissionIds: string[] = []
+  const permissionIds: string[] = []
 
   function innerFn(menus: any) {
     for (const k of menus) {

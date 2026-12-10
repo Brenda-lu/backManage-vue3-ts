@@ -15,9 +15,9 @@ const useMainStore = defineStore('main', {
   }),
   actions: {
     async fetchEntireDataAction() {
-      let roles = await api_getEntireRoles()
-      let department = await api_getEntireDepartments()
-      let menus = await getEntireMenus()
+      const roles = await api_getEntireRoles()
+      const department = await api_getEntireDepartments()
+      const menus = await getEntireMenus()
 
       this.entireRoles = roles.data.list
       this.entireDepartments = department.data.list

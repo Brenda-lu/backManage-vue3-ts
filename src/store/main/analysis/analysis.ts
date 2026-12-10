@@ -24,19 +24,19 @@ const useAnalysisStore = defineStore('analysis', {
   }),
   actions: {
     async fetchAmountListDataAction() {
-      let res1 = await getAmountListData()
+      const res1 = await getAmountListData()
       this.amountList = res1.data
 
-      let res2 = await getGoodsCategoryCount()
+      const res2 = await getGoodsCategoryCount()
       this.goodsCategoryCount = res2.data
 
-      let res3 = await getGoodsCategorySale()
+      const res3 = await getGoodsCategorySale()
       this.goodsCategorySale = res3.data
 
-      let res4 = await getGoodsCategoryFavor()
+      const res4 = await getGoodsCategoryFavor()
       this.goodsCategoryFavor = res4.data
 
-      let res5 = await getGoodsAddressSale()
+      const res5 = await getGoodsAddressSale()
       this.goodsAddressSale = res5.data
     }
   }
