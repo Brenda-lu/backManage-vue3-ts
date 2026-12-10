@@ -11,3 +11,5 @@ app.use(icons)
 app.use(store)
 app.use(router) // 路由必须在 store 之后
 app.mount('#app')
+
+console.log('hello vue3-ts')

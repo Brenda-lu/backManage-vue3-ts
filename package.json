@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
@@ -46,7 +47,8 @@
     "vite": "^8.2.2",
     "vite-plugin-style-import": "^2.0.0",
     "vite-plugin-vue-devtools": "^8.2.1",
-    "vue-tsc": "^3.3.11"
+    "vue-tsc": "^3.3.11",
+    "husky": "^8.0.0"
   },
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
